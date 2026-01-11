@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>MusicHub | Songs</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <h2>🎧 MusicHub</h2>
+
+    <div class="nav-right">
+      <span id="roleBadge" class="badge user">USER</span>
+      <span id="apiKeyDisplay" class="api-key-display"
+        style="margin-right: 15px; font-size: 0.9em; color: #ccc;"></span>
+      <button type="button" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container">
+    <h3>Daftar Lagu</h3>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="Cari judul atau artis..." autocomplete="off">
+      <button type="button" onclick="searchSongs()">Search</button>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="adminPanel" class="admin-panel" style="display:none;">
+      <h4>Admin Panel</h4>
+      <input id="songTitle" placeholder="Judul Lagu">
+      <input id="songArtist" placeholder="Artis">
+      <button type="button" onclick="addSong()">Tambah Lagu</button>
+    </div>
+
+    <!-- SONG LIST -->
+    <div id="songList" class="song-grid"></div>
+
+    <!-- MODAL EDIT (ADMIN) -->
+    <div id="editModal" class="modal" style="display:none;">
+      <div class="modal-content">
+        <h4>Edit Lagu</h4>
+
+        <input type="hidden" id="editId">
+        <input id="editTitle" placeholder="Judul Lagu">
+        <input id="editArtist" placeholder="Artis">
+
+        <div class="modal-actions">
+          <button onclick="updateSong()">Simpan</button>
+          <button onclick="closeEdit()">Batal</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- SCRIPT -->
+    <script src="js/songs.js"></script>
+</body>
+
+</html>

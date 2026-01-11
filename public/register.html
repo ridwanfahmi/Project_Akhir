@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | MusicHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+    <h2>🎧 MusicHub</h2>
+    <p class="subtitle">Create your account</p>
+
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="register()">Register</button>
+
+    <p id="apiKeyBox" class="api-key-box" style="display:none;">
+  <strong>API Key Anda</strong>
+  <code id="apiKeyText"></code>
+  <button onclick="copyApiKey()">Copy</button>
+  <small>Simpan API Key ini. Jangan dibagikan.</small>
+    </p>
+
+    <p class="footer-text">
+      Sudah punya akun?
+      <a href="login.html">Login</a>
+    </p>
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
