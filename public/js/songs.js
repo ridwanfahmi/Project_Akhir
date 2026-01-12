@@ -121,6 +121,35 @@ function addSong() {
     .catch(err => alert(err.message));
 }
 
+/* ================= ADMIN SYNC LAST.FM ================= */
+function syncLastFm() {
+  if (!confirm("Ambil data lagu populer dari Last.fm?")) return;
+
+  const btn = event.target;
+  const originalText = btn.textContent;
+  btn.textContent = "Syncing...";
+  btn.disabled = true;
+
+  fetch("/admin/songs/sync", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + token
+    }
+  })
+    .then(res => res.json())
+    .then(data => {
+      if (data.message) alert(data.message);
+      loadSongs();
+    })
+    .catch(err => {
+      alert("Gagal sync: " + err.message);
+    })
+    .finally(() => {
+      btn.textContent = originalText;
+      btn.disabled = false;
+    });
+}
+
 /* ================= ADMIN EDIT SONG ================= */
 function openEdit(id, title, artist) {
   document.getElementById("editId").value = id;

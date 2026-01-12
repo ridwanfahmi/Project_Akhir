@@ -14,4 +14,7 @@ router.put("/:id", authJwt, isAdmin, controller.updateSong);
 /* DELETE */
 router.delete("/:id", authJwt, isAdmin, controller.deleteSong);
 
+/* SYNC LAST.FM */
+router.post("/sync", authJwt, isAdmin, controller.syncSongs);
+
 module.exports = router;
