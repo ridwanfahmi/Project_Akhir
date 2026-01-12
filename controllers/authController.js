@@ -57,14 +57,14 @@ exports.login = async (req, res) => {
         role: user.role
       },
       config.jwtSecret,
-      { expiresIn: "1d" }
+      { expiresIn: "15m" }
     );
 
     res.json({
-  token,
-  apiKey: user.apiKey,
-  role: user.role
-});
+      token,
+      apiKey: user.apiKey,
+      role: user.role
+    });
 
   } catch (err) {
     res.status(500).json({ message: err.message });
